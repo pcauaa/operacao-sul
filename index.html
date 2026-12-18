@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Operação Sul · Consulta de contas do Mercado Livre</title>
+<title>Operação Sul · Consulta de contas do Mercado Livre e da Shopee</title>
 <style>
   :root { --azul: #143c82; --amarelo: #ffd600; --texto: #1d2433; --suave: #5b6478; --fundo: #f5f7fb; }
   * { box-sizing: border-box; }
@@ -35,13 +35,13 @@
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#143c82"/><circle cx="32" cy="32" r="25" fill="#ffd600"/><text x="32" y="40.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="22" fill="#143c82">OS</text></svg>
     <div>
       <h1>Operação Sul</h1>
-      <p>Consulta de dados de contas do Mercado Livre, somente leitura</p>
+      <p>Consulta de dados de contas de vendedor do Mercado Livre e da Shopee, somente leitura</p>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- Mostrado quando o Mercado Livre devolve o code (retorno da autorização) -->
+  <!-- Mostrado quando o Mercado Livre ou a Shopee devolve o code (retorno da autorização) -->
   <section id="retorno" class="ok" hidden>
     <h2>Autorização concluída</h2>
     <p>Copie o endereço abaixo e cole no terminal onde a autorização foi iniciada. Ele vale só por alguns minutos.</p>
@@ -58,15 +58,17 @@
 
   <section>
     <h2>O que é</h2>
-    <p>O Operação Sul é um aplicativo de uso interno que consulta dados de contas de vendedor do Mercado Livre
-       <strong>somente quando o titular da conta autoriza</strong>, pela tela oficial de autorização do Mercado Livre (OAuth 2.0).</p>
+    <p>O Operação Sul é um aplicativo de uso interno que consulta dados das contas de vendedor da própria empresa no
+       Mercado Livre e na Shopee, <strong>somente quando o titular da conta autoriza</strong>, pela tela oficial de
+       autorização de cada plataforma (OAuth 2.0 no Mercado Livre; Shopee Open Platform na Shopee).</p>
+    <p>Os dados alimentam um painel de gestão interno: curva ABC, estoque, giro, tarifas e desempenho dos anúncios.</p>
   </section>
 
   <section>
     <h2>Como funciona</h2>
     <ol>
-      <li>O titular da conta abre o link de autorização do Mercado Livre e clica em <strong>Permitir</strong>.</li>
-      <li>O Mercado Livre devolve um código para esta página, que é trocado por um token de acesso.</li>
+      <li>O titular da conta abre o link de autorização do Mercado Livre ou da Shopee e confirma o acesso.</li>
+      <li>A plataforma devolve um código para esta página, que é trocado por um token de acesso.</li>
       <li>Com o token, o aplicativo consulta os dados autorizados para relatórios internos.</li>
     </ol>
   </section>
@@ -74,18 +76,21 @@
   <section>
     <h2>O que o aplicativo consulta</h2>
     <ul>
-      <li>Dados da conta</li>
-      <li>Anúncios</li>
-      <li>Vendas e envios</li>
-      <li>Perguntas e mensagens</li>
-      <li>Métricas do negócio</li>
+      <li>Dados da conta ou da loja</li>
+      <li>Anúncios, produtos e estoque</li>
+      <li>Vendas, pedidos e envios</li>
+      <li>Tarifas e repasses das vendas</li>
+      <li>Perguntas e mensagens (Mercado Livre)</li>
+      <li>Métricas do negócio, como visitas</li>
     </ul>
-    <p class="nota">O acesso é somente de leitura: o aplicativo não cria, altera nem exclui anúncios, pedidos ou qualquer outro dado da conta.</p>
+    <p class="nota">O acesso é somente de leitura: o aplicativo não cria, altera nem exclui anúncios, produtos, pedidos ou qualquer outro dado da conta.
+       Na Shopee, o aplicativo não solicita dados pessoais de compradores.</p>
   </section>
 
   <section>
     <h2>Privacidade e revogação</h2>
-    <p>O titular pode revogar o acesso a qualquer momento nas configurações da própria conta do Mercado Livre, na lista de aplicativos conectados.
+    <p>O titular pode revogar o acesso a qualquer momento: no Mercado Livre, nas configurações da conta, na lista de aplicativos conectados;
+       na Shopee, na Central do Vendedor, na lista de aplicativos e parceiros autorizados. Na Shopee, a autorização também expira sozinha em até 365 dias.
        Esta página não guarda nem envia o código de autorização para nenhum outro lugar.</p>
   </section>
 </main>
